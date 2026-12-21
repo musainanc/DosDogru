@@ -1,7 +1,6 @@
 /*
  * DosDoğru Yol — “Kadim Arşiv & Web 1.0 Monografi”
- * Sararmış kağıt, koyu mürekkep çizgiler, mühür bordosu ve
- * doğu tezhibinden esinlenen kalem süslemeleri (static/susleme/*.svg).
+ * Sararmış kağıt, koyu mürekkep çizgiler ve mühür bordosu.
  * Harici font yok · yuvarlatma yok · gölge yok · gradyan yok · JavaScript yok.
  */
 
@@ -23,7 +22,6 @@
   --cizgi-acik: #CFC7B6;   /* en ince ayraçlar */
   --vurgu: #6E2A22;        /* kahveye çalan koyu bordo */
   --ziyaret: #5A3D5C;      /* ziyaret edilmiş bağlantı: soluk erik */
-  --susleme: #282116;      /* kalem süslemelerinin rengi */
 
   --kod-yorum: #7A6E5D;
   --kod-anahtar: #6E2A22;
@@ -131,54 +129,25 @@ img {
 }
 
 /* ---------------------------------------------------------------------
-   Kalem süslemesi (tezhip çizgisi)
-   Beş SVG katmanından oluşan bir maske: iki uç kıvrımı, esneyen iki kol ve
-   ortada hatem yıldızı. Renk, --susleme değişkeninden gelir; böylece koyu
-   modda da kendiliğinden uyum sağlar. Genişlik ne olursa olsun motif bozulmaz.
+   Ayraçlar
+   Bütün yatay çizgiler sütunun tam genişliğini kaplar; böylece hepsi
+   aynı hizada başlar ve biter.
    --------------------------------------------------------------------- */
 
-.susleme,
-.yazi-govde hr {
-  --sus-y: 28px;                          /* yükseklik */
-  --sus-orta: calc(var(--sus-y) * 5);     /* orta motif genişliği (160×32 oranı) */
-  --sus-uc: calc(var(--sus-y) * 1.25);    /* uç kıvrımı genişliği (40×32 oranı) */
-  --sus-kol: max(0px, calc(50% - var(--sus-orta) / 2 - var(--sus-uc) + 1px));
+/* Kalın + ince çift çizgi (künye, yazı sonu) */
+.cift-cizgi {
+  height: 7px;
+  margin: 1rem 0;
+  border-top: 3px solid var(--cerceve);
+  border-bottom: 1px solid var(--cerceve);
+}
 
-  display: block;
-  height: var(--sus-y);
-  margin: 1.25rem 0;
+/* Metin içindeki --- ayracı */
+.yazi-govde hr {
+  height: 0;
+  margin: 2.5rem 0;
   border: 0;
-  background-color: var(--susleme);
-
-  -webkit-mask-image: url("susleme/orta.svg"), url("susleme/kol-sol.svg"), url("susleme/kol-sag.svg"), url("susleme/uc-sol.svg"), url("susleme/uc-sag.svg");
-          mask-image: url("susleme/orta.svg"), url("susleme/kol-sol.svg"), url("susleme/kol-sag.svg"), url("susleme/uc-sol.svg"), url("susleme/uc-sag.svg");
-  -webkit-mask-position: center top, left var(--sus-uc) top 0, right var(--sus-uc) top 0, left 0 top 0, right 0 top 0;
-          mask-position: center top, left var(--sus-uc) top 0, right var(--sus-uc) top 0, left 0 top 0, right 0 top 0;
-  -webkit-mask-size: var(--sus-orta) 100%, var(--sus-kol) 100%, var(--sus-kol) 100%, var(--sus-uc) 100%, var(--sus-uc) 100%;
-          mask-size: var(--sus-orta) 100%, var(--sus-kol) 100%, var(--sus-kol) 100%, var(--sus-uc) 100%, var(--sus-uc) 100%;
-  -webkit-mask-repeat: no-repeat;
-          mask-repeat: no-repeat;
-}
-
-/* Metin içindeki --- ayracı: daha kısa, ortalanmış bir süsleme */
-.yazi-govde hr {
-  --sus-y: 24px;
-  width: min(75%, 26rem);
-  margin: 2.5rem auto;
-}
-
-.susleme-ince {
-  --sus-y: 22px;
-}
-
-/* Maskeyi desteklemeyen çok eski tarayıcılar: düz çift çizgi */
-@supports not ((mask-image: none) or (-webkit-mask-image: none)) {
-  .susleme,
-  .yazi-govde hr {
-    height: 0;
-    background: none;
-    border-top: 3px double var(--cerceve);
-  }
+  border-top: 1px solid var(--cizgi);
 }
 
 /* ---------------------------------------------------------------------
@@ -199,10 +168,6 @@ img {
 .kunye {
   margin-bottom: 2.25rem;
   text-align: center;
-}
-.kunye .susleme {
-  --sus-y: 34px;
-  margin: .9rem 0;
 }
 .site-adi {
   margin: 1.1rem 0 0;
@@ -256,14 +221,13 @@ img {
 /* Kolofon (alt bilgi) */
 .kolofon {
   margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cizgi);
   color: var(--soluk);
   font-family: var(--mono);
   font-size: .75rem;
   line-height: 1.7;
   text-align: center;
-}
-.kolofon .susleme {
-  margin: 0 0 1rem;
 }
 .kolofon p {
   margin: 0 0 .35rem;
@@ -475,7 +439,6 @@ img {
 
 /* İçindekiler: numaralı, tek çizgi çerçeveli */
 .icindekiler {
-  max-width: 68ch;
   margin: 0 0 2.5rem;
   padding: .8rem 1.2rem .9rem;
   border: 1px solid var(--cerceve);
@@ -504,10 +467,7 @@ img {
   font-size: .8em;
 }
 
-/* Metin gövdesi */
-.yazi-govde {
-  max-width: 68ch;
-}
+/* Metin gövdesi: sütun genişliği (50rem − kenar boşlukları) satır başına ~65 karaktere denk gelir */
 .yazi-govde p,
 .yazi-govde ul,
 .yazi-govde ol,
@@ -605,13 +565,8 @@ sup {
 }
 .yazi-govde .footnote hr {
   width: 30%;
-  height: 0;
   margin: 0 0 1rem;
-  background: none;
-  border: 0;
-  border-top: 1px solid var(--cerceve);
-  -webkit-mask: none;
-          mask: none;
+  border-top-color: var(--cerceve);
 }
 .footnote ol {
   padding-left: 1.6rem;
@@ -697,12 +652,11 @@ code, kbd, pre {
 }
 
 /* Yazı sonu: etiketler, paylaşım, önceki/sonraki, benzer yazılar */
-.yazi > .susleme {
-  max-width: 68ch;
-  margin: 3rem 0 1.25rem;
-}
 .yazi-sonu {
-  max-width: 68ch;
+  margin-top: 3rem;
+}
+.yazi-sonu > .cift-cizgi {
+  margin: 0 0 1.25rem;
 }
 .yazi-sonu-satir {
   margin: 0 0 .5rem;
@@ -774,10 +728,6 @@ code, kbd, pre {
   .site-alt {
     font-size: 1.1rem;
   }
-  .susleme,
-  .kunye .susleme {
-    --sus-y: 24px;
-  }
   .one-cikan {
     padding: .8rem .9rem .3rem;
   }
@@ -844,9 +794,6 @@ code, kbd, pre {
    --------------------------------------------------------------------- */
 
 @media print {
-  :root {
-    --susleme: #000;
-  }
   html, body, .cilt {
     background: #fff;
     color: #000;
