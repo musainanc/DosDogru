@@ -480,7 +480,6 @@ def share_links(post: Post) -> list[tuple[str, str]]:
     t = quote(post.title, safe="")
     return [
         ("X", f"https://x.com/intent/tweet?text={t}&url={u}"),
-        ("Bluesky", f"https://bsky.app/intent/compose?text={t}%20{u}"),
         ("Facebook", f"https://www.facebook.com/sharer/sharer.php?u={u}"),
         ("LinkedIn", f"https://www.linkedin.com/sharing/share-offsite/?url={u}"),
         ("WhatsApp", f"https://wa.me/?text={t}%20{u}"),

@@ -44,9 +44,9 @@
     {% endif %}
     <p class="yazi-sonu-satir"><span class="etiket-adi">Paylaş</span>
       <span class="paylas">
-      {% for name, href in share %}
+      {%- for name, href in share -%}
         <a href="{{ href }}">{{ name }}</a>
-      {% endfor %}
+      {%- endfor -%}
       </span>
     </p>
 

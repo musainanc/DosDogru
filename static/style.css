@@ -717,15 +717,18 @@ code, kbd, pre {
   font-family: var(--serif);
   font-size: 1.1em;
 }
-.etiket-listesi a,
-.paylas a {
+.etiket-listesi a {
+  white-space: nowrap;
+}
+/* Paylaşım bağlantıları her zaman tek satırda kalır */
+.paylas {
   white-space: nowrap;
 }
 .etiket-listesi a + a::before,
 .paylas a + a::before {
   content: "/";
   display: inline-block;
-  margin: 0 .5em;
+  margin: 0 .45em;
   color: var(--soluk);
 }
 
@@ -820,6 +823,15 @@ code, kbd, pre {
   }
   .yazi-sonu-satir > .etiket-adi {
     display: block;
+  }
+  /* Dar ekranda paylaşım satırı, sayfa kenar boşlukları (2 × 1.1rem) düşüldükten
+     sonra kalan genişliğe göre küçülür; 320 piksellik ekranda bile tek satıra sığar.
+     31: satırın, yazı boyutunun kaç katı genişlikte olduğu (payıyla). */
+  .paylas {
+    font-size: min(.8rem, calc((100vw - 2.2rem) / 31));
+  }
+  .paylas a + a::before {
+    margin: 0 .3em;
   }
   .tablo th,
   .tablo td {
