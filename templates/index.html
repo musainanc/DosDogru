@@ -2,7 +2,7 @@
 {% import "_macros.html" as m %}
 {% block content %}
 {% if pinned %}
-<section class="bolum" aria-labelledby="sabit-baslik">
+<section class="bolum one-cikan" aria-labelledby="sabit-baslik">
   <h1 class="bolum-basligi" id="sabit-baslik">§ Sabitlenmiş yazılar</h1>
   {{ m.dizin(pinned, ozet=True) }}
 </section>

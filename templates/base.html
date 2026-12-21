@@ -34,16 +34,18 @@
 <a class="atla" href="#icerik">İçeriğe geç</a>
 <div class="cilt">
 <header class="kunye">
-  <p class="site-adi"><a href="/">{{ site.title }}</a></p>
-  <p class="site-alt">{{ site.tagline }}</p>
   <nav class="ana-menu" aria-label="Ana menü">
     <ul>
     {% for label, href, key in nav %}
       <li><a href="{{ href }}"{% if key == section %} aria-current="page"{% endif %}>{{ label }}</a></li>
     {% endfor %}
-      <li><a href="/rss.xml">[RSS]</a></li>
+      <li><a href="/rss.xml">RSS</a></li>
     </ul>
   </nav>
+  <div class="susleme" aria-hidden="true"></div>
+  <p class="site-adi"><a href="/">{{ site.title }}</a></p>
+  <p class="site-alt">{{ site.tagline }}</p>
+  <div class="susleme" aria-hidden="true"></div>
 </header>
 
 <main id="icerik">
@@ -51,6 +53,7 @@
 </main>
 
 <footer class="kolofon">
+  <div class="susleme susleme-ince" aria-hidden="true"></div>
   <p>© {{ year_range }} {{ site.title }} · <a href="/rss.xml">[RSS]</a> · <a href="/sitemap.xml">Site haritası</a> · <a href="/arsiv/">Arşiv</a></p>
   <p>Bu sitede JavaScript, çerez, yorum alanı ve takip kodu bulunmaz. Sayfalar Markdown metinlerinden elle yazılmış bir Python betiğiyle derlenir.</p>
 </footer>

@@ -1,6 +1,7 @@
 /*
  * DosDoğru Yol — “Kadim Arşiv & Web 1.0 Monografi”
- * Sararmış kağıt, sepya mürekkep, mühür bordosu.
+ * Sararmış kağıt, koyu mürekkep çizgiler, mühür bordosu ve
+ * doğu tezhibinden esinlenen kalem süslemeleri (static/susleme/*.svg).
  * Harici font yok · yuvarlatma yok · gölge yok · gradyan yok · JavaScript yok.
  */
 
@@ -11,15 +12,17 @@
 :root {
   color-scheme: light dark;
 
-  --zemin: #E6DEC8;        /* dış arka plan: koyu parşömen */
-  --kagit: #F3EDE0;        /* okuma alanı: sararmış kağıt */
-  --kagit-koyu: #EBE3D1;   /* kod blokları, vurgulanan hedefler */
-  --murekkep: #241F1A;     /* ana metin: koyu sepya mürekkep */
-  --soluk: #5E5446;        /* meta veriler, ikincil metin */
-  --cizgi: #A89A7E;        /* mat sepya kenarlıklar */
-  --cizgi-acik: #D3C8B0;   /* ince ara çizgiler */
+  --zemin: #E6DFC8;        /* dış arka plan: koyu parşömen */
+  --kagit: #F6F0E2;        /* okuma alanı: sararmış kağıt */
+  --kagit-koyu: #ECE4D2;   /* kod blokları, vurgulanan hedefler */
+  --murekkep: #282116;     /* ana metin: koyu sepya mürekkep */
+  --soluk: #5C5345;        /* meta veriler, ikincil metin */
+  --cerceve: #282116;      /* güçlü çizgiler ve çerçeveler: mürekkep */
+  --cizgi: #8A8274;        /* dizin satırları, ara çizgiler */
+  --cizgi-acik: #CFC7B6;   /* en ince ayraçlar */
   --vurgu: #782424;        /* mühür bordosu */
   --ziyaret: #5E3F58;      /* ziyaret edilmiş bağlantı: soluk erik */
+  --susleme: #282116;      /* kalem süslemelerinin rengi */
 
   --kod-yorum: #7A6E5D;
   --kod-anahtar: #782424;
@@ -41,10 +44,12 @@
     --kagit-koyu: #2A2621;
     --murekkep: #D6CEBF;   /* soluk parşömen */
     --soluk: #A39885;
-    --cizgi: #5A5044;
+    --cerceve: #B3A994;
+    --cizgi: #5F574B;
     --cizgi-acik: #3A342D;
     --vurgu: #D27A6C;      /* okunabilir sıcak bordo */
     --ziyaret: #B394AB;    /* soluk erik */
+    --susleme: #C2B7A3;
 
     --kod-yorum: #8E8473;
     --kod-anahtar: #D27A6C;
@@ -101,27 +106,19 @@ a:focus-visible {
 
 h1, h2, h3, h4 {
   font-family: var(--serif);
-  font-weight: normal;
   line-height: 1.25;
   scroll-margin-top: 1rem;
 }
 h1 {
   font-size: 2.1rem;
+  font-weight: bold;
   margin: 0 0 .5rem;
-  letter-spacing: -.005em;
 }
 
 img {
   max-width: 100%;
   height: auto;
-  border: 1px solid var(--cizgi);
-}
-
-hr {
-  border: 0;
-  border-top: 3px double var(--cizgi);
-  margin: 2.5rem auto;
-  width: 40%;
+  border: 1px solid var(--cerceve);
 }
 
 .atla {
@@ -137,38 +134,105 @@ hr {
   border: 1px solid var(--vurgu);
 }
 
-/* Etiket biçimli küçük başlıklar: “YAYIN”, “KATEGORİ” vb. */
+/* Küçük büyük harfli etiketler: “YAYIN”, “KATEGORİ” vb. */
 .etiket-adi,
-.ust-baslik,
-.bolum-basligi,
-.icindekiler h2 {
+.ust-baslik {
   font-variant-caps: all-small-caps;
   letter-spacing: .08em;
 }
 
+/* Bölüm başlıkları: “§ SON YAZILAR” */
+.bolum-basligi,
+.icindekiler h2 {
+  margin: 0 0 .6rem;
+  color: var(--murekkep);
+  font-size: 1.1rem;
+  font-weight: bold;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
 /* ---------------------------------------------------------------------
-   Sayfa iskeleti: zemin üzerinde tek bir kağıt yaprağı
+   Kalem süslemesi (tezhip çizgisi)
+   Beş SVG katmanından oluşan bir maske: iki uç kıvrımı, esneyen iki kol ve
+   ortada hatem yıldızı. Renk, --susleme değişkeninden gelir; böylece koyu
+   modda da kendiliğinden uyum sağlar. Genişlik ne olursa olsun motif bozulmaz.
+   --------------------------------------------------------------------- */
+
+.susleme,
+.yazi-govde hr {
+  --sus-y: 28px;                          /* yükseklik */
+  --sus-orta: calc(var(--sus-y) * 5);     /* orta motif genişliği (160×32 oranı) */
+  --sus-uc: calc(var(--sus-y) * 1.25);    /* uç kıvrımı genişliği (40×32 oranı) */
+  --sus-kol: max(0px, calc(50% - var(--sus-orta) / 2 - var(--sus-uc) + 1px));
+
+  display: block;
+  height: var(--sus-y);
+  margin: 1.25rem 0;
+  border: 0;
+  background-color: var(--susleme);
+
+  -webkit-mask-image: url("susleme/orta.svg"), url("susleme/kol-sol.svg"), url("susleme/kol-sag.svg"), url("susleme/uc-sol.svg"), url("susleme/uc-sag.svg");
+          mask-image: url("susleme/orta.svg"), url("susleme/kol-sol.svg"), url("susleme/kol-sag.svg"), url("susleme/uc-sol.svg"), url("susleme/uc-sag.svg");
+  -webkit-mask-position: center top, left var(--sus-uc) top 0, right var(--sus-uc) top 0, left 0 top 0, right 0 top 0;
+          mask-position: center top, left var(--sus-uc) top 0, right var(--sus-uc) top 0, left 0 top 0, right 0 top 0;
+  -webkit-mask-size: var(--sus-orta) 100%, var(--sus-kol) 100%, var(--sus-kol) 100%, var(--sus-uc) 100%, var(--sus-uc) 100%;
+          mask-size: var(--sus-orta) 100%, var(--sus-kol) 100%, var(--sus-kol) 100%, var(--sus-uc) 100%, var(--sus-uc) 100%;
+  -webkit-mask-repeat: no-repeat;
+          mask-repeat: no-repeat;
+}
+
+/* Metin içindeki --- ayracı: daha kısa, ortalanmış bir süsleme */
+.yazi-govde hr {
+  --sus-y: 24px;
+  width: min(75%, 26rem);
+  margin: 2.5rem auto;
+}
+
+.susleme-ince {
+  --sus-y: 22px;
+}
+
+/* Maskeyi desteklemeyen çok eski tarayıcılar: düz çift çizgi */
+@supports not ((mask-image: none) or (-webkit-mask-image: none)) {
+  .susleme,
+  .yazi-govde hr {
+    height: 0;
+    background: none;
+    border-top: 3px double var(--cerceve);
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Sayfa iskeleti: zemin üzerinde çift çerçeveli tek bir kağıt yaprağı
    --------------------------------------------------------------------- */
 
 .cilt {
   max-width: 50rem;
   margin: 2.5rem auto;
-  padding: 2.25rem clamp(1.1rem, 5vw, 3.5rem) 1.75rem;
+  padding: 1.5rem clamp(1.1rem, 5vw, 3.5rem) 1.5rem;
   background: var(--kagit);
-  border: 1px solid var(--cizgi);
+  border: 2px solid var(--cerceve);
+  outline: 1px solid var(--cerceve);
+  outline-offset: 4px;
 }
 
 /* Künye (site başlığı) */
 .kunye {
-  border-bottom: 3px double var(--cizgi);
-  margin-bottom: 2rem;
-  padding-bottom: .35rem;
+  margin-bottom: 2.25rem;
+  text-align: center;
+}
+.kunye .susleme {
+  --sus-y: 34px;
+  margin: .9rem 0;
 }
 .site-adi {
-  margin: 0;
-  font-size: 1.9rem;
-  line-height: 1.2;
-  letter-spacing: .01em;
+  margin: 1.1rem 0 0;
+  font-size: 2.7rem;
+  font-weight: bold;
+  line-height: 1.1;
+  letter-spacing: .04em;
+  text-transform: uppercase;
 }
 .site-adi a,
 .site-adi a:visited {
@@ -176,20 +240,22 @@ hr {
   text-decoration: none;
 }
 .site-alt {
-  margin: .15rem 0 .9rem;
-  color: var(--soluk);
+  margin: .35rem 0 1.1rem;
+  font-size: 1.25rem;
   font-style: italic;
 }
+
+/* Üst menü: [Yazılar] · [Arşiv] · … */
 .ana-menu ul {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   margin: 0;
-  padding: .45rem 0 0;
+  padding: 0;
   list-style: none;
-  border-top: 1px solid var(--cizgi);
   font-family: var(--mono);
-  font-size: .8rem;
-  line-height: 1.9;
+  font-size: .82rem;
+  line-height: 2;
 }
 .ana-menu li:not(:last-child)::after {
   content: "·";
@@ -199,27 +265,30 @@ hr {
 .ana-menu a {
   text-decoration: none;
 }
+.ana-menu a::before { content: "["; }
+.ana-menu a::after { content: "]"; }
 .ana-menu a:hover {
   text-decoration: underline;
 }
 .ana-menu a[aria-current="page"] {
   color: var(--murekkep);
-  text-decoration: underline;
-  text-decoration-style: double;
+  font-weight: bold;
 }
 
 /* Kolofon (alt bilgi) */
 .kolofon {
-  margin-top: 3.5rem;
-  padding-top: .9rem;
-  border-top: 3px double var(--cizgi);
+  margin-top: 3rem;
   color: var(--soluk);
   font-family: var(--mono);
   font-size: .75rem;
   line-height: 1.7;
+  text-align: center;
+}
+.kolofon .susleme {
+  margin: 0 0 1rem;
 }
 .kolofon p {
-  margin: 0 0 .4rem;
+  margin: 0 0 .35rem;
 }
 
 /* ---------------------------------------------------------------------
@@ -249,9 +318,9 @@ hr {
 
 .gezinti-yolu {
   margin: 0 0 1.5rem;
+  color: var(--soluk);
   font-family: var(--mono);
   font-size: .75rem;
-  color: var(--soluk);
 }
 .gezinti-yolu ol {
   display: flex;
@@ -268,10 +337,21 @@ hr {
 .bolum {
   margin-bottom: 2.5rem;
 }
-.bolum-basligi {
-  margin: 0 0 .5rem;
-  color: var(--soluk);
-  font-size: 1.1rem;
+
+/* Sabitlenmiş yazılar: çift çizgili çerçeve */
+.one-cikan {
+  padding: 1rem 1.25rem .4rem;
+  border: 4px double var(--cerceve);
+}
+.one-cikan .dizin {
+  border-top: 0;
+}
+.one-cikan .dizin > li:last-child {
+  border-bottom: 0;
+}
+.one-cikan .dizin .baslik {
+  font-size: 1.15rem;
+  font-weight: bold;
 }
 
 .liste-basi {
@@ -292,10 +372,11 @@ hr {
   color: var(--soluk);
   font-family: var(--mono);
   font-size: .78rem;
+  text-align: center;
 }
 
 /* ---------------------------------------------------------------------
-   Dizin: tarih · başlık ........ kategori
+   Dizin: tarih · başlık · kategori
    --------------------------------------------------------------------- */
 
 .dizin {
@@ -306,7 +387,7 @@ hr {
 }
 .dizin > li {
   padding: .55rem 0;
-  border-bottom: 1px solid var(--cizgi-acik);
+  border-bottom: 1px solid var(--cizgi);
 }
 .satir {
   display: flex;
@@ -315,19 +396,22 @@ hr {
 }
 .dizin .tarih {
   flex: 0 0 var(--tarih-genislik);
-  color: var(--soluk);
+  color: var(--murekkep);
   font-family: var(--mono);
-  font-size: .78rem;
+  font-size: .8rem;
   font-variant-numeric: tabular-nums;
 }
 .dizin .baslik {
   flex: 0 1 auto;
   line-height: 1.4;
+  text-decoration: none;
+}
+.dizin .baslik:hover {
+  text-decoration: underline;
 }
 .noktalar {
-  flex: 1 1 1.5rem;
-  min-width: 1.5rem;
-  border-bottom: 1px dotted var(--cizgi);
+  flex: 1 1 1rem;
+  min-width: 1rem;
 }
 .dizin .kategori,
 .dizin .sayi {
@@ -354,34 +438,43 @@ hr {
 .yil {
   margin: 0 0 .4rem;
   font-size: 1.5rem;
+  font-weight: bold;
 }
 .yil .sayi {
   color: var(--soluk);
   font-family: var(--mono);
   font-size: .8rem;
+  font-weight: normal;
 }
 
+/* Sayfalama: [1] [2] [3] [Daha eski »] */
 .sayfalama {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: .5rem 1rem;
-  margin-top: 1.25rem;
-  padding: .5rem 0;
-  border-top: 1px solid var(--cizgi);
-  border-bottom: 1px solid var(--cizgi);
+  justify-content: center;
+  gap: .4rem 1.2rem;
+  margin-top: 1.4rem;
   font-family: var(--mono);
-  font-size: .8rem;
+  font-size: .85rem;
 }
 .sayfa-numaralari {
   display: flex;
-  gap: .7em;
+  gap: .8em;
+}
+.sayfalama a {
+  text-decoration: none;
+}
+.sayfalama a::before { content: "["; }
+.sayfalama a::after { content: "]"; }
+.sayfalama a:hover {
+  text-decoration: underline;
 }
 .sayfalama .pasif {
-  color: var(--cizgi);
+  display: none;
 }
 .sayfalama [aria-current="page"] {
   color: var(--murekkep);
+  font-weight: bold;
 }
 
 /* ---------------------------------------------------------------------
@@ -391,7 +484,7 @@ hr {
 .yazi-basi {
   margin-bottom: 2rem;
   padding-bottom: 1rem;
-  border-bottom: 1px solid var(--cizgi);
+  border-bottom: 1px solid var(--cerceve);
 }
 .yazi-ozet {
   margin: .4rem 0 1rem;
@@ -401,20 +494,17 @@ hr {
   line-height: 1.55;
 }
 
-/* İçindekiler: numaralı, çerçevesiz, monografi tarzı */
+/* İçindekiler: numaralı, tek çizgi çerçeveli */
 .icindekiler {
   max-width: 68ch;
   margin: 0 0 2.5rem;
-  padding: .6rem 0 .8rem;
-  border-top: 3px double var(--cizgi);
-  border-bottom: 1px solid var(--cizgi);
+  padding: .8rem 1.2rem .9rem;
+  border: 1px solid var(--cerceve);
   font-size: .98rem;
   line-height: 1.6;
 }
 .icindekiler h2 {
-  margin: 0 0 .3rem;
-  color: var(--soluk);
-  font-size: 1.05rem;
+  font-size: 1rem;
 }
 .icindekiler ol {
   margin: 0;
@@ -459,12 +549,14 @@ hr {
   margin: 2.6rem 0 .9rem;
   padding-bottom: .25rem;
   border-bottom: 1px solid var(--cizgi);
-  font-size: 1.5rem;
+  font-size: 1.45rem;
+  font-weight: bold;
 }
 .yazi-govde h3 {
   margin: 2rem 0 .6rem;
   font-size: 1.22rem;
   font-style: italic;
+  font-weight: normal;
 }
 .yazi-govde h4 {
   margin: 1.6rem 0 .5rem;
@@ -479,6 +571,7 @@ hr {
   color: var(--cizgi);
   font-size: .75em;
   font-style: normal;
+  font-weight: normal;
   text-decoration: none;
 }
 .baglanti-isareti:hover,
@@ -490,7 +583,7 @@ hr {
 blockquote {
   margin: 1.8rem 0;
   padding: .1rem 0 .1rem 1.3rem;
-  border-left: 3px double var(--cizgi);
+  border-left: 4px double var(--cerceve);
   font-style: italic;
 }
 blockquote p:last-child {
@@ -531,10 +624,15 @@ sup {
   font-size: .92rem;
   line-height: 1.6;
 }
-.footnote hr {
+.yazi-govde .footnote hr {
   width: 30%;
+  height: 0;
   margin: 0 0 1rem;
-  border-top: 1px solid var(--cizgi);
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--cerceve);
+  -webkit-mask: none;
+          mask: none;
 }
 .footnote ol {
   padding-left: 1.6rem;
@@ -564,8 +662,8 @@ code, kbd, pre {
   padding: .85rem 1rem;
   overflow-x: auto;
   background: var(--kagit-koyu);
-  border: 1px solid var(--cizgi-acik);
-  border-left: 3px solid var(--cizgi);
+  border: 1px solid var(--cizgi);
+  border-left: 3px solid var(--cerceve);
   font-size: .85rem;
   line-height: 1.55;
 }
@@ -602,31 +700,30 @@ code, kbd, pre {
 .tablo table {
   width: 100%;
   border-collapse: collapse;
-  border-top: 1px solid var(--cizgi);
-  border-bottom: 1px solid var(--cizgi);
+  border-top: 2px solid var(--cerceve);
+  border-bottom: 2px solid var(--cerceve);
   font-size: .95rem;
   line-height: 1.5;
 }
 .tablo th,
 .tablo td {
   padding: .45rem .9rem .45rem 0;
-  border-bottom: 1px solid var(--cizgi-acik);
+  border-bottom: 1px solid var(--cizgi);
   text-align: left;
   vertical-align: top;
 }
 .tablo thead th {
-  border-bottom: 3px double var(--cizgi);
-  font-variant-caps: all-small-caps;
-  font-weight: normal;
-  letter-spacing: .06em;
+  border-bottom: 1px solid var(--cerceve);
+  font-weight: bold;
 }
 
 /* Yazı sonu: etiketler, paylaşım, önceki/sonraki, benzer yazılar */
+.yazi > .susleme {
+  max-width: 68ch;
+  margin: 3rem 0 1.25rem;
+}
 .yazi-sonu {
   max-width: 68ch;
-  margin-top: 3rem;
-  padding-top: 1rem;
-  border-top: 3px double var(--cizgi);
 }
 .yazi-sonu-satir {
   margin: 0 0 .5rem;
@@ -659,8 +756,8 @@ code, kbd, pre {
   gap: 1rem 2rem;
   margin: 2rem 0 2.5rem;
   padding: .8rem 0;
-  border-top: 1px solid var(--cizgi);
-  border-bottom: 1px solid var(--cizgi);
+  border-top: 1px solid var(--cerceve);
+  border-bottom: 1px solid var(--cerceve);
   line-height: 1.45;
 }
 .yazi-gezinti .etiket-adi {
@@ -683,14 +780,25 @@ code, kbd, pre {
   }
   .cilt {
     margin: 0;
-    padding: 1.5rem 1.1rem 1.25rem;
-    border-width: 0 0 1px;
+    padding: 1.25rem 1.1rem 1.25rem;
+    border-width: 0 0 2px;
+    outline: 0;
   }
   h1 {
     font-size: 1.7rem;
   }
   .site-adi {
-    font-size: 1.6rem;
+    font-size: 1.9rem;
+  }
+  .site-alt {
+    font-size: 1.1rem;
+  }
+  .susleme,
+  .kunye .susleme {
+    --sus-y: 24px;
+  }
+  .one-cikan {
+    padding: .8rem .9rem .3rem;
   }
 
   /* Dizin satırı: üstte tarih · kategori, altta başlık */
@@ -746,6 +854,9 @@ code, kbd, pre {
    --------------------------------------------------------------------- */
 
 @media print {
+  :root {
+    --susleme: #000;
+  }
   html, body, .cilt {
     background: #fff;
     color: #000;
@@ -755,6 +866,7 @@ code, kbd, pre {
     margin: 0;
     padding: 0;
     border: 0;
+    outline: 0;
   }
   .ana-menu, .gezinti-yolu, .icindekiler, .yazi-sonu, .kolofon, .baglanti-isareti, .atla {
     display: none;
