@@ -45,7 +45,6 @@ DIST = ROOT / "dist"
 
 SITE = {
     "title": "DosDoğru Yol",
-    "tagline": "Dinler tarihi üzerine notlar, incelemeler ve okumalar",
     "description": (
         "Dinler tarihi, kutsal metinler ve inanç gelenekleri üzerine "
         "kaynaklı, sade ve reklamsız yazılar."
@@ -60,7 +59,6 @@ SITE = {
     "posts_per_page": 10,
     "rss_limit": 20,
     "related_limit": 4,
-    "words_per_minute": 200,
 }
 
 # (Bağlantı metni, adres, bölüm anahtarı) — bölüm anahtarı etkin menü öğesini belirler.
@@ -182,8 +180,6 @@ class Post:
     url: str
     content: str
     toc: str
-    word_count: int
-    reading_time: int
     prev: "Post | None" = None   # daha eski yazı
     next: "Post | None" = None   # daha yeni yazı
     related: list["Post"] = field(default_factory=list)
@@ -270,20 +266,17 @@ def _count_headings(tokens: list[dict]) -> int:
 
 
 _TAG_RE = re.compile(r"<[^>]+>")
-_WORD_RE = re.compile(r"\w+", re.UNICODE)
 
 
-def render_markdown(body: str) -> tuple[str, str, int]:
-    """Markdown -> (html, içindekiler_html, kelime_sayısı)."""
+def render_markdown(body: str) -> tuple[str, str]:
+    """Markdown -> (html, içindekiler_html)."""
     md = new_markdown()
     content = md.convert(body)
     # Geniş tablolar mobilde taşmasın diye kaydırılabilir bir kaba al.
     content = content.replace("<table>", '<div class="tablo"><table>').replace("</table>", "</table></div>")
     tokens = getattr(md, "toc_tokens", [])
     toc = _toc_to_html(tokens) if _count_headings(tokens) >= 2 else ""
-    plain = html.unescape(_TAG_RE.sub(" ", content))
-    words = len(_WORD_RE.findall(plain))
-    return content, toc, words
+    return content, toc
 
 
 def first_paragraph_text(content: str, limit: int = 180) -> str:
@@ -363,7 +356,7 @@ def load_posts(include_drafts: bool) -> list[Post]:
             )
         seen_slugs[slug] = path
 
-        content, toc, words = render_markdown(body)
+        content, toc = render_markdown(body)
         summary = str(meta.get("summary") or "").strip() or first_paragraph_text(content)
 
         post = Post(
@@ -380,8 +373,6 @@ def load_posts(include_drafts: bool) -> list[Post]:
             url=f"/yazi/{slug}/",
             content=content,
             toc=toc,
-            word_count=words,
-            reading_time=max(1, round(words / SITE["words_per_minute"])),
         )
         posts.append(post)
         category.posts.append(post)
@@ -430,7 +421,7 @@ def load_pages() -> list[Page]:
         slug = slugify(str(meta.get("slug") or path.stem))
         if slug in RESERVED_SLUGS:
             raise BuildError(f"{rel(path)}: '{slug}' adresi site tarafından kullanılıyor, başka bir 'slug' seçin")
-        content, toc, _ = render_markdown(body)
+        content, toc = render_markdown(body)
         summary = str(meta.get("summary") or "").strip() or first_paragraph_text(content)
         pages.append(Page(path, title, summary, slug, f"/{slug}/", content, toc))
     return pages

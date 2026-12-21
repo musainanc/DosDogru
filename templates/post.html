@@ -14,7 +14,6 @@
       {% if post.updated %}
       <span><span class="etiket-adi">Güncelleme</span> <time datetime="{{ post.updated.isoformat() }}">{{ post.updated|tarih }}</time></span>
       {% endif %}
-      <span><span class="etiket-adi">Okuma</span> ~{{ post.reading_time }} dk</span>
       <span><span class="etiket-adi">Kategori</span> <a href="{{ post.category.url }}">{{ post.category.name }}</a></span>
     </p>
   </header>
