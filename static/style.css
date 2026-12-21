@@ -9,55 +9,33 @@
    Renkler
    --------------------------------------------------------------------- */
 
+/* Tek palet: referans görselden (ornek.webp) ölçülen renkler. Koyu mod yok. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --zemin: #E6DFC8;        /* dış arka plan: koyu parşömen */
-  --kagit: #F6F0E2;        /* okuma alanı: sararmış kağıt */
-  --kagit-koyu: #ECE4D2;   /* kod blokları, vurgulanan hedefler */
+  --kagit: #F5EEE0;        /* okuma alanı: sararmış kağıt */
+  --kagit-koyu: #ECE4D3;   /* kod blokları, vurgulanan hedefler */
   --murekkep: #282116;     /* ana metin: koyu sepya mürekkep */
   --soluk: #5C5345;        /* meta veriler, ikincil metin */
   --cerceve: #282116;      /* güçlü çizgiler ve çerçeveler: mürekkep */
-  --cizgi: #8A8274;        /* dizin satırları, ara çizgiler */
+  --cizgi: #868072;        /* dizin satırları, ara çizgiler */
   --cizgi-acik: #CFC7B6;   /* en ince ayraçlar */
-  --vurgu: #782424;        /* mühür bordosu */
-  --ziyaret: #5E3F58;      /* ziyaret edilmiş bağlantı: soluk erik */
+  --vurgu: #6E2A22;        /* kahveye çalan koyu bordo */
+  --ziyaret: #5A3D5C;      /* ziyaret edilmiş bağlantı: soluk erik */
   --susleme: #282116;      /* kalem süslemelerinin rengi */
 
   --kod-yorum: #7A6E5D;
-  --kod-anahtar: #782424;
+  --kod-anahtar: #6E2A22;
   --kod-dizgi: #4E5B2A;
-  --kod-sayi: #8A4B12;
+  --kod-sayi: #5C4A1E;
   --kod-ad: #2F4A5C;
-  --kod-yerlesik: #5E3F58;
+  --kod-yerlesik: #5A3D5C;
 
   --serif: Georgia, "Times New Roman", Times, serif;
   --mono: ui-monospace, "SFMono-Regular", "DejaVu Sans Mono", Menlo, Consolas, "Liberation Mono", monospace;
 
   --tarih-genislik: 6.2rem;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --zemin: #181613;      /* sıcak kömür */
-    --kagit: #201D19;      /* koyu ahşap */
-    --kagit-koyu: #2A2621;
-    --murekkep: #D6CEBF;   /* soluk parşömen */
-    --soluk: #A39885;
-    --cerceve: #B3A994;
-    --cizgi: #5F574B;
-    --cizgi-acik: #3A342D;
-    --vurgu: #D27A6C;      /* okunabilir sıcak bordo */
-    --ziyaret: #B394AB;    /* soluk erik */
-    --susleme: #C2B7A3;
-
-    --kod-yorum: #8E8473;
-    --kod-anahtar: #D27A6C;
-    --kod-dizgi: #A9B87A;
-    --kod-sayi: #D9A066;
-    --kod-ad: #8FB0C4;
-    --kod-yerlesik: #B998B0;
-  }
 }
 
 /* ---------------------------------------------------------------------
@@ -204,17 +182,17 @@ img {
 }
 
 /* ---------------------------------------------------------------------
-   Sayfa iskeleti: zemin üzerinde çift çerçeveli tek bir kağıt yaprağı
+   Sayfa iskeleti: yukarıdan aşağı uzanan iki dikey çizgi arasında kağıt şeridi
    --------------------------------------------------------------------- */
 
 .cilt {
   max-width: 50rem;
-  margin: 2.5rem auto;
-  padding: 1.5rem clamp(1.1rem, 5vw, 3.5rem) 1.5rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 2rem clamp(1.1rem, 5vw, 3.5rem) 2rem;
   background: var(--kagit);
-  border: 2px solid var(--cerceve);
-  outline: 1px solid var(--cerceve);
-  outline-offset: 4px;
+  border-left: 2px solid var(--cerceve);
+  border-right: 2px solid var(--cerceve);
 }
 
 /* Künye (site başlığı) */
@@ -403,6 +381,7 @@ img {
 }
 .dizin .baslik {
   flex: 0 1 auto;
+  font-size: 1.02rem;
   line-height: 1.4;
   text-decoration: none;
 }
@@ -431,7 +410,7 @@ img {
 .dizin .ozet {
   margin: .15rem 0 .1rem calc(var(--tarih-genislik) + .75rem);
   color: var(--soluk);
-  font-size: .95rem;
+  font-size: .92rem;
   line-height: 1.55;
 }
 
@@ -779,10 +758,9 @@ code, kbd, pre {
     font-size: 1.0625rem;
   }
   .cilt {
-    margin: 0;
     padding: 1.25rem 1.1rem 1.25rem;
-    border-width: 0 0 2px;
-    outline: 0;
+    border-left: 0;
+    border-right: 0;
   }
   h1 {
     font-size: 1.7rem;
@@ -864,9 +842,9 @@ code, kbd, pre {
   .cilt {
     max-width: none;
     margin: 0;
+    min-height: 0;
     padding: 0;
     border: 0;
-    outline: 0;
   }
   .ana-menu, .gezinti-yolu, .icindekiler, .yazi-sonu, .kolofon, .baglanti-isareti, .atla {
     display: none;
