@@ -1,5 +1,5 @@
 # DosDogru
-DosDoğru Yol Blog sitesinin repo'su — <https://dosdogruyol.com>
+DosDoğru Yol Blog sitesinin repo'su — <https://musainanc.github.io/DosDogru/>
 
 Saf HTML + CSS üreten, JavaScript içermeyen, elle yazılmış bir Python statik site üreteci.
 
@@ -9,7 +9,7 @@ Saf HTML + CSS üreten, JavaScript içermeyen, elle yazılmış bir Python stati
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python build.py            # dist/ klasörünü üretir
-.venv/bin/python build.py --serve    # derler ve http://localhost:8000 adresinde sunar
+.venv/bin/python build.py --serve    # derler ve http://localhost:8000/DosDogru/ adresinde sunar
 .venv/bin/python build.py --drafts   # taslak yazıları da dahil eder
 ```
 
@@ -37,5 +37,10 @@ tablolar ve ```` ```python ```` kod blokları kullanılabilir.
 ## Yayınlama
 
 `main` dalına yapılan her push, `.github/workflows/deploy.yml` ile siteyi derleyip GitHub Pages'e yayınlar.
-Depo ayarlarında **Settings → Pages → Source: GitHub Actions** seçili olmalı ve özel alan adı
-(`dosdogruyol.com`) aynı sayfadan tanımlanmalıdır.
+Depo ayarlarında **Settings → Pages → Source: GitHub Actions** seçili olmalıdır.
+
+Sitenin adresi `build.py` içindeki `SITE["url"]` ayarından gelir. Site bir alt klasörde
+(`/DosDogru/`) yayınlandığı için derleme, bütün iç bağlantılara bu klasörü otomatik ekler;
+şablonlarda ve yazılarda bağlantıları yine `/yazi/...`, `/arsiv/` gibi kök-göreli yazın.
+İleride kendi alan adınıza geçerseniz `SITE["url"]` değerini (ör. `https://ornek.com`) değiştirmeniz,
+`static/CNAME` dosyasına alan adını yazmanız ve alan adını Pages ayarlarından tanımlamanız yeterlidir.

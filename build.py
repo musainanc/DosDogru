@@ -25,7 +25,7 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from email.utils import format_datetime
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 from xml.sax.saxutils import escape as xml_escape
 
 import markdown
@@ -50,7 +50,11 @@ SITE = {
         "Dinler tarihi, kutsal metinler ve inanç gelenekleri üzerine "
         "kaynaklı, sade ve reklamsız yazılar."
     ),
-    "url": "https://dosdogruyol.com",
+    # Sitenin yayınlandığı tam adres (sonda / olmadan). Alt klasörde yayınlanan
+    # siteler için klasör de yazılır; bağlantılar buna göre otomatik ayarlanır.
+    # Kendi alan adınıza geçerseniz yalnızca burayı değiştirmeniz yeterli,
+    # ör. "https://ornek.com".
+    "url": "https://musainanc.github.io/DosDogru",
     "lang": "tr",
     "locale": "tr_TR",
     "posts_per_page": 10,
@@ -71,6 +75,11 @@ NAV = [
 
 # Türkiye 2016'dan beri kalıcı olarak UTC+3 kullanıyor.
 TZ = timezone(timedelta(hours=3))
+
+# Site adresindeki klasör kısmı: "https://kullanici.github.io/Depo" -> "/Depo",
+# kök alan adında "". Şablonlar ve içerik bağlantıları kök-göreli ("/yazi/...")
+# yazılır; derleme sırasında bu önek eklenir.
+BASE_PATH = urlsplit(SITE["url"]).path.rstrip("/")
 
 # Sabit sayfaların kullanamayacağı, üreteç tarafından ayrılmış adresler.
 RESERVED_SLUGS = {"yazi", "kategori", "kategoriler", "etiket", "etiketler", "arsiv", "page"}
@@ -449,6 +458,23 @@ def absolute(url: str) -> str:
     return SITE["url"].rstrip("/") + url
 
 
+_HTML_TAG_RE = re.compile(r"<[a-zA-Z][^<>]*>")
+_ROOT_ATTR_RE = re.compile(r'(\s(?:href|src)=")/(?!/)')
+
+
+def with_base_path(html_text: str) -> str:
+    """Kök-göreli bağlantılara (href="/...", src="/...") site klasörünü ekler.
+
+    Yalnızca gerçek HTML etiketlerinin içine bakılır; kod örneklerindeki
+    kaçışlı metinler (&lt;a href="/..."&gt;) değiştirilmez.
+    """
+    if not BASE_PATH:
+        return html_text
+    return _HTML_TAG_RE.sub(
+        lambda tag: _ROOT_ATTR_RE.sub(rf"\1{BASE_PATH}/", tag.group(0)), html_text
+    )
+
+
 def share_links(post: Post) -> list[tuple[str, str]]:
     u = quote(absolute(post.url), safe="")
     t = quote(post.title, safe="")
@@ -499,7 +525,7 @@ class Renderer:
         ctx.setdefault("section", "")
         ctx.setdefault("article", None)
         html_text = self.env.get_template(template).render(url=url, **ctx)
-        write(url, html_text)
+        write(url, with_base_path(html_text))
         if sitemap:
             self.urls.append((url, lastmod))
 
@@ -738,9 +764,23 @@ def serve(port: int) -> None:
     from functools import partial
     from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
-    handler = partial(SimpleHTTPRequestHandler, directory=str(DIST))
+    class Handler(SimpleHTTPRequestHandler):
+        """Siteyi canlıdaki gibi BASE_PATH altında sunar (ör. /DosDogru/)."""
+
+        def do_GET(self):
+            if BASE_PATH and not (self.path == BASE_PATH or self.path.startswith(BASE_PATH + "/")):
+                self.send_response(302)
+                self.send_header("Location", BASE_PATH + "/")
+                self.end_headers()
+                return
+            super().do_GET()
+
+        def translate_path(self, path):
+            return super().translate_path(path[len(BASE_PATH):] or "/")
+
+    handler = partial(Handler, directory=str(DIST))
     with ThreadingHTTPServer(("127.0.0.1", port), handler) as httpd:
-        print(f"Önizleme: http://localhost:{port}/  (durdurmak için Ctrl+C)")
+        print(f"Önizleme: http://localhost:{port}{BASE_PATH}/  (durdurmak için Ctrl+C)")
         try:
             httpd.serve_forever()
         except KeyboardInterrupt:
