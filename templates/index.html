@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block content %}
+{% if pinned %}
+<section class="bolum" aria-labelledby="sabit-baslik">
+  <h1 class="bolum-basligi" id="sabit-baslik">§ Sabitlenmiş yazılar</h1>
+  {{ m.dizin(pinned, ozet=True) }}
+</section>
+{% endif %}
+
+<section class="bolum" aria-labelledby="son-baslik">
+  {% if pinned %}
+  <h2 class="bolum-basligi" id="son-baslik">§ Son yazılar</h2>
+  {% else %}
+  <h1 class="bolum-basligi" id="son-baslik">§ {% if pagination.current == 1 %}Son yazılar{% else %}Yazılar · sayfa {{ pagination.current }}{% endif %}</h1>
+  {% endif %}
+  {% if posts %}
+  {{ m.dizin(posts, ozet=True) }}
+  {% else %}
+  <p class="bos">Henüz başka yazı yok.</p>
+  {% endif %}
+  {{ m.sayfalama(pagination) }}
+</section>
+
+<p class="dizin-dipnotu"><a href="/arsiv/">Tüm yazılar için arşive göz atın</a> · <a href="/rss.xml">[RSS]</a> ile takip edin</p>
+{% endblock %}

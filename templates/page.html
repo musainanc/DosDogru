@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block content %}
+{{ m.gezinti_yolu([("Ana sayfa", "/"), (page.title, None)]) }}
+
+<article class="yazi">
+  <header class="yazi-basi">
+    <h1>{{ page.title }}</h1>
+  </header>
+
+  {% if page.toc %}
+  <nav class="icindekiler" aria-labelledby="icindekiler-baslik">
+    <h2 id="icindekiler-baslik">İçindekiler</h2>
+    {{ page.toc|safe }}
+  </nav>
+  {% endif %}
+
+  <div class="yazi-govde">
+{{ page.content|safe }}
+  </div>
+</article>
+{% endblock %}

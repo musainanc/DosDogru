@@ -1,0 +1,16 @@
+# Derleme çıktısı
+dist/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Editör / sistem
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp

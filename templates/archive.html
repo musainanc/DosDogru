@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block content %}
+{{ m.gezinti_yolu([("Ana sayfa", "/"), ("Arşiv", None)]) }}
+
+<header class="liste-basi">
+  <h1>Arşiv</h1>
+  <p class="kunye-bilgi"><span>Toplam {{ total }} yazı</span>
+  {% if years|length > 1 %}
+    <span>Yıllar:
+    {% for year, _ in years %}
+      <a href="#yil-{{ year }}">{{ year }}</a>{% if not loop.last %} / {% endif %}
+    {% endfor %}
+    </span>
+  {% endif %}
+  </p>
+</header>
+
+{% for year, posts in years %}
+<section class="bolum" aria-labelledby="yil-{{ year }}">
+  <h2 class="yil" id="yil-{{ year }}">{{ year }} <span class="sayi">({{ posts|length }} yazı)</span></h2>
+  {{ m.dizin(posts) }}
+</section>
+{% else %}
+<p class="bos">Henüz yazı yok.</p>
+{% endfor %}
+{% endblock %}

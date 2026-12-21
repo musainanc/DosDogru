@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page_title %}{{ page_title }} — {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ absolute(url) }}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#E6DEC8">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#181613">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:locale" content="{{ site.locale }}">
+<meta property="og:type" content="{{ og_type }}">
+<meta property="og:title" content="{{ page_title or site.title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ absolute(url) }}">
+{% if article %}
+<meta property="article:published_time" content="{{ article.date.isoformat() }}">
+{% if article.updated %}
+<meta property="article:modified_time" content="{{ article.updated.isoformat() }}">
+{% endif %}
+<meta property="article:section" content="{{ article.category.name }}">
+{% for tag in article.tags %}
+<meta property="article:tag" content="{{ tag.name }}">
+{% endfor %}
+{% endif %}
+<meta name="twitter:card" content="summary">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }} — RSS" href="/rss.xml">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v={{ css_version }}">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<div class="cilt">
+<header class="kunye">
+  <p class="site-adi"><a href="/">{{ site.title }}</a></p>
+  <p class="site-alt">{{ site.tagline }}</p>
+  <nav class="ana-menu" aria-label="Ana menü">
+    <ul>
+    {% for label, href, key in nav %}
+      <li><a href="{{ href }}"{% if key == section %} aria-current="page"{% endif %}>{{ label }}</a></li>
+    {% endfor %}
+      <li><a href="/rss.xml">[RSS]</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="icerik">
+{% block content %}{% endblock %}
+</main>
+
+<footer class="kolofon">
+  <p>© {{ year_range }} {{ site.title }} · <a href="/rss.xml">[RSS]</a> · <a href="/sitemap.xml">Site haritası</a> · <a href="/arsiv/">Arşiv</a></p>
+  <p>Bu sitede JavaScript, çerez, yorum alanı ve takip kodu bulunmaz. Sayfalar Markdown metinlerinden elle yazılmış bir Python betiğiyle derlenir.</p>
+</footer>
+</div>
+</body>
+</html>

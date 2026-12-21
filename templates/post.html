@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block content %}
+{{ m.gezinti_yolu([("Ana sayfa", "/"), (post.category.name, post.category.url), (post.title, None)]) }}
+
+<article class="yazi">
+  <header class="yazi-basi">
+    <h1>{{ post.title }}</h1>
+    {% if post.summary %}
+    <p class="yazi-ozet">{{ post.summary }}</p>
+    {% endif %}
+    <p class="kunye-bilgi">
+      <span><span class="etiket-adi">Yayın</span> <time datetime="{{ post.date.isoformat() }}">{{ post.date|tarih }}</time></span>
+      {% if post.updated %}
+      <span><span class="etiket-adi">Güncelleme</span> <time datetime="{{ post.updated.isoformat() }}">{{ post.updated|tarih }}</time></span>
+      {% endif %}
+      <span><span class="etiket-adi">Okuma</span> ~{{ post.reading_time }} dk</span>
+      <span><span class="etiket-adi">Kategori</span> <a href="{{ post.category.url }}">{{ post.category.name }}</a></span>
+    </p>
+  </header>
+
+  {% if post.toc %}
+  <nav class="icindekiler" aria-labelledby="icindekiler-baslik">
+    <h2 id="icindekiler-baslik">İçindekiler</h2>
+    {{ post.toc|safe }}
+  </nav>
+  {% endif %}
+
+  <div class="yazi-govde">
+{{ post.content|safe }}
+  </div>
+
+  <footer class="yazi-sonu">
+    {% if post.tags %}
+    <p class="yazi-sonu-satir"><span class="etiket-adi">Etiketler</span>
+      <span class="etiket-listesi">
+      {% for tag in post.tags %}
+        <a href="{{ tag.url }}" rel="tag">{{ tag.name }}</a>
+      {% endfor %}
+      </span>
+    </p>
+    {% endif %}
+    <p class="yazi-sonu-satir"><span class="etiket-adi">Paylaş</span>
+      <span class="paylas">
+      {% for name, href in share %}
+        <a href="{{ href }}">{{ name }}</a>
+      {% endfor %}
+      </span>
+    </p>
+
+    {% if post.prev or post.next %}
+    <nav class="yazi-gezinti" aria-label="Önceki ve sonraki yazı">
+      <div class="onceki">
+        {% if post.prev %}
+        <span class="etiket-adi">« Önceki yazı</span>
+        <a href="{{ post.prev.url }}" rel="prev">{{ post.prev.title }}</a>
+        {% endif %}
+      </div>
+      <div class="sonraki">
+        {% if post.next %}
+        <span class="etiket-adi">Sonraki yazı »</span>
+        <a href="{{ post.next.url }}" rel="next">{{ post.next.title }}</a>
+        {% endif %}
+      </div>
+    </nav>
+    {% endif %}
+
+    {% if post.related %}
+    <section class="benzer" aria-labelledby="benzer-baslik">
+      <h2 class="bolum-basligi" id="benzer-baslik">§ Benzer yazılar</h2>
+      {{ m.dizin(post.related) }}
+    </section>
+    {% endif %}
+  </footer>
+</article>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m %}
+{% block content %}
+{% if term %}
+{# Tek bir kategori ya da etiketin yazıları #}
+{{ m.gezinti_yolu([("Ana sayfa", "/"), (plural, index_url), (term.name, None)]) }}
+
+<header class="liste-basi">
+  <p class="ust-baslik">{{ singular }}</p>
+  <h1>{{ term.name }}</h1>
+  <p class="kunye-bilgi"><span>{{ term.posts|length }} yazı</span></p>
+</header>
+
+{{ m.dizin(term.posts, ozet=True) }}
+
+<p class="dizin-dipnotu"><a href="{{ index_url }}">Tüm {{ plural|lower }}</a></p>
+{% else %}
+{# Tüm kategorilerin ya da etiketlerin dizini #}
+{{ m.gezinti_yolu([("Ana sayfa", "/"), (plural, None)]) }}
+
+<header class="liste-basi">
+  <h1>{{ plural }}</h1>
+  <p class="kunye-bilgi"><span>{{ terms|length }} {{ singular|lower }}</span></p>
+</header>
+
+{% if terms %}
+<ol class="dizin terim-dizini">
+{% for t in terms %}
+  <li>
+    <div class="satir">
+      <a class="baslik" href="{{ t.url }}">{{ t.name }}</a>
+      <span class="noktalar" aria-hidden="true"></span>
+      <span class="sayi">{{ t.posts|length }} yazı</span>
+    </div>
+  </li>
+{% endfor %}
+</ol>
+{% else %}
+<p class="bos">Henüz {{ singular|lower }} yok.</p>
+{% endif %}
+{% endif %}
+{% endblock %}

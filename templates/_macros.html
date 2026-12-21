@@ -1,0 +1,59 @@
+{# Ana sayfa, arşiv ve sınıflandırma sayfalarında kullanılan dizin satırları #}
+{% macro dizin(posts, ozet=False) %}
+<ol class="dizin">
+{% for p in posts %}
+  <li>
+    <div class="satir">
+      <time class="tarih" datetime="{{ p.date.isoformat() }}">{{ p.date.isoformat() }}</time>
+      <a class="baslik" href="{{ p.url }}">{{ p.title }}</a>
+      <span class="noktalar" aria-hidden="true"></span>
+      <a class="kategori" href="{{ p.category.url }}">{{ p.category.name }}</a>
+    </div>
+    {% if ozet and p.summary %}
+    <p class="ozet">{{ p.summary }}</p>
+    {% endif %}
+  </li>
+{% endfor %}
+</ol>
+{% endmacro %}
+
+{# items: [(etiket, adres), ...]; son öğenin adresi None olmalı #}
+{% macro gezinti_yolu(items) %}
+<nav class="gezinti-yolu" aria-label="Gezinti yolu">
+  <ol>
+  {% for label, href in items %}
+    {% if href %}
+    <li><a href="{{ href }}">{{ label }}</a></li>
+    {% else %}
+    <li aria-current="page">{{ label }}</li>
+    {% endif %}
+  {% endfor %}
+  </ol>
+</nav>
+{% endmacro %}
+
+{% macro sayfalama(p) %}
+{% if p.total > 1 %}
+<nav class="sayfalama" aria-label="Sayfalar">
+  {% if p.prev_url %}
+  <a href="{{ p.prev_url }}" rel="prev">« Daha yeni</a>
+  {% else %}
+  <span class="pasif">« Daha yeni</span>
+  {% endif %}
+  <span class="sayfa-numaralari">
+  {% for n, href in p.pages %}
+    {% if n == p.current %}
+    <span aria-current="page">[{{ n }}]</span>
+    {% else %}
+    <a href="{{ href }}">{{ n }}</a>
+    {% endif %}
+  {% endfor %}
+  </span>
+  {% if p.next_url %}
+  <a href="{{ p.next_url }}" rel="next">Daha eski »</a>
+  {% else %}
+  <span class="pasif">Daha eski »</span>
+  {% endif %}
+</nav>
+{% endif %}
+{% endmacro %}
