@@ -492,14 +492,17 @@ class Renderer:
             keep_trailing_newline=True,
         )
         self.env.filters["tarih"] = tarih_uzun
-        css = STATIC_DIR / "style.css"
-        css_version = hashlib.sha1(css.read_bytes()).hexdigest()[:10] if css.exists() else "0"
+        def file_version(name: str) -> str:
+            path = STATIC_DIR / name
+            return hashlib.sha1(path.read_bytes()).hexdigest()[:10] if path.exists() else "0"
+
         years = [p.date.year for p in posts] or [date.today().year]
         first, last = min(years), max(max(years), date.today().year)
         self.env.globals.update(
             site=SITE,
             nav=NAV,
-            css_version=css_version,
+            css_version=file_version("style.css"),
+            favicon_version=file_version("favicon.svg"),
             year_range=str(first) if first == last else f"{first}–{last}",
             absolute=absolute,
         )
