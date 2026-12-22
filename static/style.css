@@ -175,7 +175,12 @@ img {
   font-weight: bold;
   line-height: 1.1;
   letter-spacing: .04em;
-  text-transform: uppercase;
+}
+.site-aciklama {
+  margin: -.5rem 0 1.1rem;
+  color: var(--soluk);
+  font-style: italic;
+  line-height: 1.4;
 }
 .site-adi a,
 .site-adi a:visited {
