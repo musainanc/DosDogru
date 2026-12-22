@@ -181,6 +181,7 @@ img {
   color: var(--soluk);
   font-style: italic;
   line-height: 1.4;
+  text-wrap: balance;
 }
 .site-adi a,
 .site-adi a:visited {
@@ -216,6 +217,20 @@ img {
 .ana-menu a[aria-current="page"] {
   color: var(--murekkep);
   font-weight: bold;
+}
+/* Menü tek satıra sığmadığında: hizalı 3 sütun × 2 satır. Satır sonunda boşta
+   kalıp satırı kaydırmasın diye aradaki noktalar gizlenir. */
+@media (max-width: 44rem) {
+  .ana-menu ul {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    column-gap: clamp(.25rem, 20vw - 3.6rem, 2rem);
+    text-align: center;
+  }
+  .ana-menu li:not(:last-child)::after {
+    content: none;
+  }
 }
 
 /* Kolofon (alt bilgi) */
