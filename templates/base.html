@@ -38,7 +38,6 @@
     {% for label, href, key in nav %}
       <li><a href="{{ href }}"{% if key == section %} aria-current="page"{% endif %}>{{ label }}</a></li>
     {% endfor %}
-      <li><a href="/rss.xml">RSS</a></li>
     </ul>
   </nav>
   <div class="cift-cizgi" aria-hidden="true"></div>
@@ -52,7 +51,7 @@
 </main>
 
 <footer class="kolofon">
-  <p>© {{ year_range }} {{ site.title }} · <a href="/rss.xml">[RSS]</a> · <a href="/sitemap.xml">Site haritası</a> · <a href="/arsiv/">Arşiv</a></p>
+  <p>© {{ year_range }} {{ site.title }} · <a href="/rss.xml">[RSS]</a> · <a href="/sitemap.xml">Site haritası</a></p>
   <p>Bu sitede JavaScript, çerez ve takip kodu bulunmaz.</p>
 </footer>
 </div>

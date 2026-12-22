@@ -14,11 +14,11 @@
 
   --zemin: #E6DFC8;        /* dış arka plan: koyu parşömen */
   --kagit: #F5EEE0;        /* okuma alanı: sararmış kağıt */
-  --kagit-koyu: #ECE4D3;   /* kod blokları, vurgulanan hedefler */
+  --kagit-koyu: #ECE4D3;   /* kod blokları, dizin satırları, vurgulanan hedefler */
   --murekkep: #282116;     /* ana metin: koyu sepya mürekkep */
   --soluk: #5C5345;        /* meta veriler, ikincil metin */
   --cerceve: #282116;      /* güçlü çizgiler ve çerçeveler: mürekkep */
-  --cizgi: #868072;        /* dizin satırları, ara çizgiler */
+  --cizgi: #868072;        /* ara çizgiler */
   --cizgi-acik: #CFC7B6;   /* en ince ayraçlar */
   --vurgu: #6E2A22;        /* kahveye çalan koyu bordo */
   --ziyaret: #5A3D5C;      /* ziyaret edilmiş bağlantı: soluk erik */
@@ -288,9 +288,6 @@ img {
 .one-cikan .dizin {
   border-top: 0;
 }
-.one-cikan .dizin > li:last-child {
-  border-bottom: 0;
-}
 .one-cikan .dizin .baslik {
   font-size: 1.15rem;
   font-weight: bold;
@@ -328,8 +325,11 @@ img {
   border-top: 1px solid var(--cizgi);
 }
 .dizin > li {
-  padding: .55rem 0;
-  border-bottom: 1px solid var(--cizgi);
+  padding: .7rem .75rem;
+}
+/* Satırları çizgi yerine dönüşümlü kağıt tonu ayırır */
+.dizin > li:nth-child(even) {
+  background: var(--kagit-koyu);
 }
 .satir {
   display: flex;
