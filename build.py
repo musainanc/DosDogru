@@ -45,7 +45,7 @@ DIST = ROOT / "dist"
 
 SITE = {
     "title": "DosDoğru Yol",
-    # Ana sayfada başlığın altında, meta etiketlerinde ve RSS'te görünür.
+    # Her sayfada başlığın altında, meta etiketlerinde ve RSS'te görünür.
     "description": "Dinler tarihi, teoloji, felsefe ve siyaset üzerine yazılar...",
     # Sitenin yayınlandığı tam adres (sonda / olmadan). Alt klasörde yayınlanan
     # siteler için klasör de yazılır; bağlantılar buna göre otomatik ayarlanır.
