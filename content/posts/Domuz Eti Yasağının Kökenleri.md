@@ -1,6 +1,6 @@
 ---
 title: "Domuz Eti Yasağının Kökenleri"
-date: 2026-12-24
+date: 24-12-2026
 category: Fıkıh
 tags: [İslam, Yahudilik]
 summary: "Yasağın tarihi, gerekçeleri ve şekillenişi"

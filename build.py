@@ -123,20 +123,30 @@ def tarih_uzun(d: date) -> str:
     return f"{d.day} {AYLAR[d.month - 1]} {d.year}"
 
 
+def tarih_kisa(d: date) -> str:
+    """date(2026, 12, 21) -> '21-12-2026'."""
+    return f"{d.day:02d}-{d.month:02d}-{d.year:04d}"
+
+
+_DATE_RE = re.compile(r"^(\d{1,2})-(\d{1,2})-(\d{4})$")
+
+
 def parse_date(value, source: Path, field_name: str) -> date | None:
     if value is None or value == "":
         return None
-    if isinstance(value, datetime):
-        return value.date()
-    if isinstance(value, date):
-        return value
-    try:
-        return date.fromisoformat(str(value).strip()[:10])
-    except ValueError:
-        raise BuildError(
-            f"{rel(source)}: '{field_name}' alanı geçerli bir tarih değil "
-            f"(beklenen biçim: YYYY-AA-GG, bulunan: {value!r})"
-        ) from None
+    if isinstance(value, str):
+        match = _DATE_RE.match(value.strip())
+        if match:
+            day, month, year = map(int, match.groups())
+            try:
+                return date(year, month, day)
+            except ValueError:
+                pass
+    found = value.isoformat() if isinstance(value, (date, datetime)) else value
+    raise BuildError(
+        f"{rel(source)}: '{field_name}' alanı geçerli bir tarih değil "
+        f"(beklenen biçim: GG-AA-YYYY, bulunan: {found!r})"
+    )
 
 
 def rel(path: Path) -> str:
@@ -487,6 +497,7 @@ class Renderer:
             keep_trailing_newline=True,
         )
         self.env.filters["tarih"] = tarih_uzun
+        self.env.filters["tarih_kisa"] = tarih_kisa
         def file_version(name: str) -> str:
             path = STATIC_DIR / name
             return hashlib.sha1(path.read_bytes()).hexdigest()[:10] if path.exists() else "0"

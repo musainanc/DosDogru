@@ -21,8 +21,8 @@ Dosya adının siteye hiçbir etkisi yoktur; tarih, başlık ve adres dosyanın 
 ```yaml
 ---
 title: "Yazının başlığı"
-date: 2026-12-21
-updated: 2026-12-28        # isteğe bağlı
+date: 21-12-2026
+updated: 28-12-2026        # isteğe bağlı
 category: Antik İnançlar
 tags: [zerdüştlük, iran]
 summary: "Listelerde ve paylaşım önizlemelerinde görünen kısa özet."

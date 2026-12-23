@@ -4,7 +4,7 @@
 {% for p in posts %}
   <li>
     <div class="satir">
-      <time class="tarih" datetime="{{ p.date.isoformat() }}">{{ p.date.isoformat() }}</time>
+      <time class="tarih" datetime="{{ p.date.isoformat() }}">{{ p.date|tarih_kisa }}</time>
       <a class="baslik" href="{{ p.url }}">{{ p.title }}</a>
       <span class="noktalar" aria-hidden="true"></span>
       <a class="kategori" href="{{ p.category.url }}">{{ p.category.name }}</a>
