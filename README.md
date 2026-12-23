@@ -15,7 +15,8 @@ python -m venv .venv
 
 ## Yeni yazı
 
-`content/posts/YYYY-AA-GG-yazi-adi.md` dosyası oluşturun:
+`content/posts/` içinde istediğiniz adla bir `.md` dosyası oluşturun (ör. `Yeni yazım.md`).
+Dosya adının siteye hiçbir etkisi yoktur; tarih, başlık ve adres dosyanın başındaki bilgilerden gelir:
 
 ```yaml
 ---
@@ -26,10 +27,13 @@ category: Antik İnançlar
 tags: [zerdüştlük, iran]
 summary: "Listelerde ve paylaşım önizlemelerinde görünen kısa özet."
 pinned: false              # isteğe bağlı: ana sayfada en üste sabitler
-slug: ozel-adres           # isteğe bağlı: varsayılan, dosya adından gelir
+slug: ozel-adres           # isteğe bağlı: varsayılan, başlıktan üretilir
 draft: false               # isteğe bağlı: true ise yayımlanmaz
 ---
 ```
+
+`slug` yazmazsanız adres başlıktan üretilir; yayımlanmış bir yazının başlığını değiştirirken
+eski bağlantıların bozulmaması için eski adresi `slug` alanına yazın.
 
 Gövdede `##` başlıkları (İçindekiler'e girer), `>` alıntı blokları, `[^1]` dipnotları,
 tablolar ve ```` ```python ```` kod blokları kullanılabilir.

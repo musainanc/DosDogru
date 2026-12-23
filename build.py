@@ -291,8 +291,6 @@ def first_paragraph_text(content: str, limit: int = 180) -> str:
 # İçerik yükleme
 # ---------------------------------------------------------------------------
 
-_DATED_NAME_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})-(.+)$")
-
 
 def _as_list(value) -> list[str]:
     if value is None:
@@ -316,16 +314,13 @@ def load_posts(include_drafts: bool) -> list[Post]:
         if draft and not include_drafts:
             continue
 
-        name_match = _DATED_NAME_RE.match(path.stem)
         title = str(meta.get("title") or "").strip()
         if not title:
             raise BuildError(f"{rel(path)}: 'title' alanı zorunludur")
 
         post_date = parse_date(meta.get("date"), path, "date")
-        if post_date is None and name_match:
-            post_date = parse_date(name_match.group(1), path, "date")
         if post_date is None:
-            raise BuildError(f"{rel(path)}: 'date' alanı zorunludur (ya da dosya adı YYYY-AA-GG- ile başlamalı)")
+            raise BuildError(f"{rel(path)}: 'date' alanı zorunludur")
         updated = parse_date(meta.get("updated"), path, "updated")
         if updated is not None and updated <= post_date:
             updated = None  # yayın tarihinden önceki/aynı "güncelleme" anlamsız
@@ -345,8 +340,8 @@ def load_posts(include_drafts: bool) -> list[Post]:
             if term not in post_tags:
                 post_tags.append(term)
 
-        slug = str(meta.get("slug") or "").strip()
-        slug = slugify(slug) if slug else slugify(name_match.group(2) if name_match else path.stem)
+        # Adres ön bilgiden gelir; dosya adının hiçbir etkisi yoktur.
+        slug = slugify(str(meta.get("slug") or "").strip() or title)
         if slug in seen_slugs:
             raise BuildError(
                 f"{rel(path)}: '{slug}' adresi {rel(seen_slugs[slug])} ile çakışıyor; "
@@ -377,10 +372,10 @@ def load_posts(include_drafts: bool) -> list[Post]:
         for term in post_tags:
             term.posts.append(post)
 
-    # En yeni yazı en üstte; aynı gün yazılanlarda dosya adı belirleyici.
-    posts.sort(key=lambda p: (p.date, p.source.name), reverse=True)
+    # En yeni yazı en üstte; aynı gün yazılanlarda adres (slug) belirleyici.
+    posts.sort(key=lambda p: (p.date, p.slug), reverse=True)
     for term in [*categories.values(), *tags.values()]:
-        term.posts.sort(key=lambda p: (p.date, p.source.name), reverse=True)
+        term.posts.sort(key=lambda p: (p.date, p.slug), reverse=True)
 
     link_neighbours(posts)
     find_related(posts)
